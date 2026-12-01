@@ -41,6 +41,7 @@ const hover = items.map(() => 0); // 0..1 por imagen, suaviza el crecimiento
 let W, H, R, cy, tam, tamDisp, dx, dyArriba, dyAbajo;
 const proporcion = items.map(() => 1); // ancho / alto real de cada imagen (1 = cuadrada)
 let sobreAnterior = -1;
+let altoPie = 80; // alto que ocupa el pie (título + descripción + enlace)
 
 function medir() {
   W = stage.clientWidth;
@@ -63,6 +64,9 @@ function medir() {
   dyArriba = cy - tamDisp / 2 - 12;
   dyAbajo = H - cy - tamDisp / 2 - 12;
 
+  // Si hay un proyecto abierto, se recalcula el alto del texto (por ejemplo al girar el celular)
+  if (seleccionado) medirPie();
+
   // El fondo de partículas se coloca en el centro de la ruleta
   window.__esfera = { x: W / 2, y: cy, r: Math.max(40, R * 0.7) };
 }
@@ -71,7 +75,9 @@ function medir() {
 function cajaGrande(r) {
   const MARCO = 8;                              // borde + margen del marco de cristal
   const maxW = Math.min(W * 0.9, 1000) - MARCO;
-  const maxH = Math.min(H * 0.58, 700) - MARCO;
+  // La imagen deja libre abajo el espacio que necesita el texto
+  const libreAbajo = 2 * (H - altoPie - cy) - MARCO;
+  const maxH = Math.max(120, Math.min(H * 0.58, 700, libreAbajo) - MARCO);
   const ancho = Math.min(maxW, maxH * r);
   return [ancho + MARCO, ancho / r + MARCO];
 }
@@ -249,8 +255,22 @@ function visitar(item) {
   if (url) window.open(url, "_blank", "noopener,noreferrer");
 }
 
+/* ---------- Pie: título, descripción y enlace ---------- */
 function ponerPie(item) {
-  caption.textContent = item.dataset.title;
+  caption.textContent = "";
+
+  const t = document.createElement("span");
+  t.className = "caption__title";
+  t.textContent = item.dataset.title;
+  caption.append(t);
+
+  if (item.dataset.desc) {
+    const d = document.createElement("span");
+    d.className = "caption__desc";
+    d.textContent = item.dataset.desc;
+    caption.append(d);
+  }
+
   const url = urlDe(item);
   if (url) {
     const a = document.createElement("a");
@@ -260,6 +280,11 @@ function ponerPie(item) {
     a.textContent = "Visitar sitio ↗";
     caption.append(a);
   }
+  medirPie();
+}
+
+function medirPie() {
+  altoPie = caption.offsetHeight + 40; // 40 = margen inferior + aire sobre el texto
 }
 
 /* ---------- Abrir y cerrar ---------- */
