@@ -170,31 +170,52 @@ button:focus-visible { outline: 2px solid rgb(var(--brillo)); outline-offset: 5p
 .item.is-selected.tiene-enlace { cursor: pointer; }
 .stage.is-open .item:not(.is-selected) { pointer-events: none; }
 
+/* Pie: título, descripción y enlace del proyecto abierto */
 .caption {
   position: absolute;
   z-index: 11;
   left: 0;
   right: 0;
   bottom: 1.4rem;
+  padding: 0 1rem;
   text-align: center;
   font-weight: 300;
-  font-size: 1.25rem;
-  letter-spacing: 0.06em;
   text-shadow: 0 0 16px rgba(var(--brillo), 0.5);
   opacity: 0;
   transform: translateY(8px);
   transition: opacity 0.6s ease, transform 0.6s var(--curva);
   pointer-events: none;
 }
+
+.caption__title {
+  display: block;
+  font-size: clamp(1rem, 4.2vw, 1.4rem);
+  letter-spacing: 0.06em;
+  line-height: 1.25;
+  text-wrap: balance;
+}
+
+.caption__desc {
+  display: block;
+  max-width: 60ch;
+  margin: 0.5rem auto 0;
+  color: #cfcfcf;
+  font-size: clamp(0.82rem, 3.3vw, 1rem);
+  line-height: 1.5;
+  letter-spacing: 0.01em;
+  text-shadow: 0 1px 10px rgba(0, 0, 0, 0.9);
+  text-wrap: pretty;
+}
+
 .stage.is-open .caption { opacity: 1; transform: none; transition-delay: 0.35s; }
 
-/* Enlace "Visitar sitio" bajo el nombre del proyecto */
+/* Enlace "Visitar sitio" bajo la descripción */
 .caption a {
   display: block;
-  margin-top: 0.4em;
+  margin-top: 0.6em;
   color: var(--texto);
   opacity: 0.65;
-  font-size: 0.6em;
+  font-size: clamp(0.7rem, 2.8vw, 0.8rem);
   letter-spacing: 0.3em;
   text-transform: uppercase;
   text-decoration: none;
